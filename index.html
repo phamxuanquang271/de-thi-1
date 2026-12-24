@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi">
-<head><script id="vchk">(function(){var V='20261224144147';window.__BUILD=V;
+<head><script id="vchk">(function(){var V='20261224145327';window.__BUILD=V;
 if(location.protocol==='file:')return;
 var K='vchk:'+location.pathname,top=window.top===window,last=Date.now(),shown=false;
 function get(){var u=new URL('version.json',location.href);u.searchParams.set('t',Date.now());
@@ -609,13 +609,13 @@ if(CFG.where==='reading'){
   const put=()=>document.body.appendChild(fab);document.body?put():addEventListener('DOMContentLoaded',put);
 }
 })();
-window.__VG={"key": "dt1:voc", "audio": "dt1-vocab-audio.js?v=20261224144147", "names": {"gr": "Grammar and Lexical Items", "rd": "Reading", "wr": "Writing"}, "test": false};
+window.__VG={"key": "dt1:voc", "audio": "dt1-vocab-audio.js?v=20261224145327", "names": {"gr": "Grammar and Lexical Items", "rd": "Reading", "wr": "Writing"}, "test": false};
 window.__VOCW=[];
 window.__VOCQ={};
 /* ======================================================================
    TỪ VỰNG BẮT BUỘC TRƯỚC MỖI PHẦN (Upstream companion)
    Cấu hình (build_unit.py chèn trước script chính):
-     window.__VG = {key:'u2:voc', audio:'unit2-vocab-audio.js?v=20261224144147', names:{leadin:'Lead-in',...}}
+     window.__VG = {key:'u2:voc', audio:'unit2-vocab-audio.js?v=20261224145327', names:{leadin:'Lead-in',...}}
      window.__VOCW = [{id,s,t,pos,vi,en,ex,tr,x,hl?}, ...]   (s = id phần)
    Mỗi phần chỉ mở khi mọi từ của phần đó được đánh dấu "Đã thuộc".
    Lưu: localStorage[key] = {k:{id:1}} (đồng bộ cùng tiến độ).
@@ -2467,6 +2467,28 @@ body.tch #app .opts:not(.col){display:grid;grid-template-columns:1fr 1fr}
 body.tch .pas>.passage{top:0;max-height:none}
 @media(max-width:899px){#x-R1,#x-R3{display:flex;flex-direction:column}#x-R1>.pas,#x-R3>.pas{order:0}#x-R1>.body,#x-R3>.body,#x-R1>.row,#x-R3>.row{order:1}}
 @media(max-width:640px){#app .opts,.item>textarea,.mini,.res{margin-left:0}.item>textarea{width:100%}header.top .bar{padding:8px 12px}#nb{padding:6px 10px}#nb .btn{padding:8px 12px;font-size:14px}}
+/* cỡ chữ: đổi --fs là cả trang đổi theo (học sinh 20px, điện thoại 18px, slide dạy 25px trước khi co cho vừa màn hình) */
+:root{--fs:20px}
+@media(max-width:640px){:root{--fs:18px}}
+body.tch{--fs:25px}
+#app{font-size:var(--fs)}
+#app>.sechead,#app>.ex,#app>.row,#app>#wbEnd{max-width:1000px}
+.gate{max-width:800px}.gate .gb{font-size:1.2em}.gate th{font-size:.85em}.gate .btn{font-size:1em}
+.sechead h2{font-size:1.7em}.secprog .t{font-size:.85em}
+.exh h3,.exh .no{font-size:1.3em}.exh .sc{font-size:.9em}
+.item .n,.psg .gl b,.passage .gn{font-size:.85em;min-width:1.9em;height:1.9em}
+#app .psg,.passage{font-size:1em}
+.res,.tnote{font-size:.92em}.tov,.wc,.note{font-size:.8em}
+#app .opts input[type=radio]{font-size:var(--fs);width:1em;height:1em;margin-top:.3em}#app .opts label b{width:1.1em!important}
+.row .btn,.mini{font-size:.85em}.fb,.fb .scores div{font-size:.92em}
+.brand{font-size:20px}nav.tabs button{font-size:16px}.acct{font-size:15px}
+#nb .nv button{font-size:16px;min-width:38px;height:38px}#nb .btn{font-size:16px}
+@media(max-width:640px){nav.tabs button{font-size:15px;padding:6px 9px}}
+/* slide dạy: lựa chọn ngắn nằm một hàng, dài thì hai cột → chữ to mà vẫn vừa slide */
+body.tch #app .opts:not(.col){display:flex;flex-direction:row;flex-wrap:wrap;gap:2px 22px!important}
+body.tch #app .opts.col{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px!important}
+body.tch .item,body.tch .item:first-of-type{padding:10px 0}
+body.tch #app .opts label{padding:4px 10px!important}
 </style><script>/* Giao diện như Placement Test: trang đầu dạng bảng, thanh số câu ở dưới, bài đọc tách thành cột riêng. Chấm / lưu vẫn của khung trang. */
 (()=>{
 const TCH=/[?&]teach=/.test(location.search),root=document.documentElement;
