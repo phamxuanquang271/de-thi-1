@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi">
-<head><script id="vchk">(function(){var V='20261224151346';window.__BUILD=V;
+<head><script id="vchk">(function(){var V='20261224154705';window.__BUILD=V;
 if(location.protocol==='file:')return;
 var K='vchk:'+location.pathname,top=window.top===window,last=Date.now(),shown=false;
 function get(){var u=new URL('version.json',location.href);u.searchParams.set('t',Date.now());
@@ -609,13 +609,13 @@ if(CFG.where==='reading'){
   const put=()=>document.body.appendChild(fab);document.body?put():addEventListener('DOMContentLoaded',put);
 }
 })();
-window.__VG={"key": "dt1:voc", "audio": "dt1-vocab-audio.js?v=20261224151346", "names": {"gr": "Grammar and Lexical Items", "rd": "Reading", "wr": "Writing"}, "test": false};
+window.__VG={"key": "dt1:voc", "audio": "dt1-vocab-audio.js?v=20261224154705", "names": {"gr": "Grammar and Lexical Items", "rd": "Reading", "wr": "Writing"}, "test": false};
 window.__VOCW=[];
 window.__VOCQ={};
 /* ======================================================================
    TỪ VỰNG BẮT BUỘC TRƯỚC MỖI PHẦN (Upstream companion)
    Cấu hình (build_unit.py chèn trước script chính):
-     window.__VG = {key:'u2:voc', audio:'unit2-vocab-audio.js?v=20261224151346', names:{leadin:'Lead-in',...}}
+     window.__VG = {key:'u2:voc', audio:'unit2-vocab-audio.js?v=20261224154705', names:{leadin:'Lead-in',...}}
      window.__VOCW = [{id,s,t,pos,vi,en,ex,tr,x,hl?}, ...]   (s = id phần)
    Mỗi phần chỉ mở khi mọi từ của phần đó được đánh dấu "Đã thuộc".
    Lưu: localStorage[key] = {k:{id:1}} (đồng bộ cùng tiến độ).
@@ -1240,12 +1240,12 @@ function exHTML(e){
   }
   else{
     if(T==='match')body=`<div class="legend">${e.opts.map(([k,v])=>`<div><b>${esc(k.length<3?k:'')}</b> ${fmt(v)}</div>`).join('')}</div>`+e.items.map(it=>itemWrap(e,it,`<select id="i-${e.id}-${it.n}"><option value="">—</option>${e.opts.map(([k,v])=>`<option value="${esc(k)}">${esc(k.length<3?k+' · '+v:v)}</option>`).join('')}</select>`)).join('');
-    if(T==='mc')body=e.items.map(it=>itemWrap(e,it,'',`<div class="opts ${it.o.some(o=>o.length>28)?'col':''}">${it.o.map((o,j)=>`<label><input type="radio" name="r-${e.id}-${it.n}" value="${LET[j]}"> <b>${LET[j]}</b> ${fmt(o)}</label>`).join('')}</div>`)).join('');
+    if(T==='mc')body=e.items.map(it=>itemWrap(e,it,'',`<div class="opts ${it.o.some(o=>o.length>28)?'col':''}">${it.o.map((o,j)=>`<label><input type="radio" name="r-${e.id}-${it.n}" value="${LET[j]}"> <b>${LET[j]}</b> <span>${fmt(o)}</span></label>`).join('')}</div>`)).join('');
     if(T==='gap')body=e.items.map(it=>{let k=0;const t=esc(it.t).replace(/&lt;(\/?)(u|b|i)&gt;/g,'<$1$2>').replace(/___/g,()=>`<input class="blank" type="text" autocomplete="off" spellcheck="false" id="i-${e.id}-${it.n}-${k++}">`);return itemWrap(e,it,null,null,t)}).join('');
     if(T==='rewrite')body=e.items.map(it=>itemWrap(e,it,null,`<textarea id="i-${e.id}-${it.n}" style="min-height:48px" placeholder="Viết lại câu rồi nhấn Enter…"></textarea><button class="mini" id="rb-${e.id}-${it.n}">Chấm câu này</button>`)).join('');
     if(T==='grid')body=`<table class="gridt"><tr>${e.cols.map(c=>`<th>${esc(c)}</th>`).join('')}<th></th></tr>${e.rows.map((r,i)=>`<tr id="gr-${e.id}-${i}">${e.cols.map((c,j)=>`<td><input type="checkbox" id="i-${e.id}-${i}-${j}" aria-label="${esc(c)} ${esc(r.t)}"></td>`).join('')}<td>${esc(r.t)} <button class="mini" id="gb-${e.id}-${i}">Chấm dòng</button></td></tr><tr class="whyr" id="gw-${e.id}-${i}" hidden><td colspan="${e.cols.length+1}"></td></tr>`).join('')}</table>`;
     if(T==='checks')body=(e.text?`<div class="passage">${e.text}</div>`:'')+`<p class="note">Chọn <b>Có</b> hoặc <b>Không</b> cho từng dòng; chọn xong là chấm ngay.</p>`+e.items.map((it,i)=>`<div class="chk" id="c-${e.id}-${i}"><div style="flex:1"><div class="cq"><span>${esc(it.t)}</span><span class="yn"><label><input type="radio" name="r-${e.id}-${i}" value="y"> Có</label><label><input type="radio" name="r-${e.id}-${i}" value="n"> Không</label></span></div><div class="rs"></div></div></div>`).join('');
-    if(T==='cloze')body=`<div class="passage">${e.text.split('\n').map(p=>`<p>${esc(p).replace(/\{(\d+)\}/g,(m,n)=>`<span class="gn">${n}</span> <span class="cz" id="cz-${e.id}-${n}">&nbsp;</span>`)}</p>`).join('')}</div>`+e.items.map(it=>itemWrap(e,it,'',`<div class="opts">${it.o.map((o,j)=>`<label><input type="radio" name="r-${e.id}-${it.n}" value="${LET[j]}"> <b>${LET[j]}</b> ${fmt(o)}</label>`).join('')}</div>`,`Gap ${it.n}`)).join('');
+    if(T==='cloze')body=`<div class="passage">${e.text.split('\n').map(p=>`<p>${esc(p).replace(/\{(\d+)\}/g,(m,n)=>`<span class="gn">${n}</span> <span class="cz" id="cz-${e.id}-${n}">&nbsp;</span>`)}</p>`).join('')}</div>`+e.items.map(it=>itemWrap(e,it,'',`<div class="opts">${it.o.map((o,j)=>`<label><input type="radio" name="r-${e.id}-${it.n}" value="${LET[j]}"> <b>${LET[j]}</b> <span>${fmt(o)}</span></label>`).join('')}</div>`,`Gap ${it.n}`)).join('');
     const tip={match:'Chọn xong là chấm ngay.',mc:'Chọn xong là chấm ngay.',cloze:'Chọn xong là chấm ngay.',gap:'Gõ xong nhấn Enter (hoặc bấm ra ngoài) để chấm.',rewrite:'Viết xong nhấn Enter hoặc “Chấm câu này”.',grid:'Tick xong mỗi dòng, bấm “Chấm dòng”.',checks:''}[T]||'';
     btns=`${tip?`<span class="note">${tip}</span>`:''}<button class="btn alt" data-act="rest">Xem đáp án các câu còn lại</button><button class="btn alt" data-act="reset">Làm lại</button>${e.audio&&TR[e.audio]?`<button class="btn alt" data-act="trans" hidden>Xem lời thoại</button>`:''}`;
   }
@@ -1307,7 +1307,7 @@ function showItem(e,k,u,ok){
     $$(`input[name="r-${id}-${k}"]`).forEach(r=>r.disabled=true);
     $(`#c-${id}-${k} .rs`).innerHTML=`<div class="res ${ok?'good':'bad'}">${tag(ok?'Đúng':'Chưa đúng')}${it.a?'Đáp án: Có.':'Đáp án: Không.'} ${it.why}</div>`;return}
   const soft=e.type==='rewrite'&&!ok&&String(u||'').trim();
-  $(`#it-${id}-${k} .rs`).innerHTML=`<div class="res ${ok?'good':'bad'}">${tag(ok?'Đúng':soft?'Chưa khớp đáp án mẫu':'Chưa đúng')}${ok&&e.type!=='rewrite'?'':`Đáp án: <b>${fmt(ok&&e.type==='rewrite'?String(u).trim():ansText(e,it))}</b>. `}${whyOf(it,u,ok)}${soft?' <i>Nếu câu của bạn cùng ý và đúng ngữ pháp, có thể vẫn chấp nhận được.</i>':''}</div>`;
+  $(`#it-${id}-${k} .rs`).innerHTML=`<div class="res ${ok?'good':'bad'}">${tag(ok?'Đúng':soft?'Chưa khớp đáp án mẫu':'Chưa đúng')}${ok&&e.type!=='rewrite'?'':`Đáp án: <b>${fmt((ok&&e.type==='rewrite'?String(u).trim():ansText(e,it)).replace(/[.]$/,''))}</b>. `}${whyOf(it,u,ok)}${soft?' <i>Nếu câu của bạn cùng ý và đúng ngữ pháp, có thể vẫn chấp nhận được.</i>':''}</div>`;
   if(e.type==='match'||e.type==='rewrite'){const el=$(`#i-${id}-${k}`);el.classList.add(ok?'good':'bad');el.disabled=true;const b=$(`#rb-${id}-${k}`);if(b)b.hidden=true}
   if(e.type==='gap')it.a.forEach((a,j)=>{const el=$(`#i-${id}-${k}-${j}`);el.classList.add(okText(el.value,a)?'good':'bad');el.disabled=true});
   if(e.type==='mc'||e.type==='cloze')$$(`input[name="r-${id}-${k}"]`).forEach(r=>r.disabled=true);
@@ -2438,16 +2438,16 @@ textarea{border-radius:12px;padding:12px 14px;line-height:1.7}
 .psg .gl b{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:8px;background:#1f3b36;color:#fff;font-size:14px;line-height:1;margin-right:5px}
 .psg input.blank{border-radius:8px;min-width:9ch}
 .passage{background:#fff;font-family:var(--ui);font-size:16px;line-height:1.75;max-height:none;border-radius:16px}
-#x-R1 .passage{line-height:2.1}
+.ex.dt .passage{line-height:2.1}
 .passage .gn{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:8px;background:#1f3b36;color:#fff;font-size:13px;line-height:1}
 .cz{border-color:#a99f8b;color:#1f3b36}
-#x-W3 .body>label{display:none}#x-W3 textarea{min-height:min(420px,52vh)!important}
+.ex.luan .body>label{display:none}.ex.luan textarea{min-height:min(420px,52vh)!important}
 /* bài đọc: hai cột như Placement Test */
 @media(min-width:900px){
-#app:has(>#x-R1)>.sechead{display:none}
-#app>#x-R1,#app>#x-R3{max-width:none;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
-#x-R1>.pas,#x-R3>.pas{align-self:stretch;background:#fff;border-right:1px solid var(--line);min-width:0}
-#x-R1>.qs,#x-R3>.qs{padding:22px 26px;min-width:0}
+#app:has(>.sechead+.ex.hai)>.sechead{display:none}
+#app>.ex.hai{max-width:none;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.ex.hai>.pas{align-self:stretch;background:#fff;border-right:1px solid var(--line);min-width:0}
+.ex.hai>.qs{padding:22px 26px;min-width:0}
 .pas>.passage{position:sticky;top:var(--ht);max-height:calc(100dvh - var(--ht) - 54px);overflow:auto;overscroll-behavior:contain;border:0;border-radius:0;margin:0;padding:22px 26px 30px}
 }
 /* thanh dưới: số câu */
@@ -2464,7 +2464,7 @@ body.tch main{padding-bottom:0}body.tch #app>.ex{max-width:none;border-top:0}
 body.tch #app .opts:not(.col){display:grid;grid-template-columns:1fr 1fr}
 body.tch .pas>.passage{position:static;max-height:none;overflow:visible}
 [data-pane]{overflow:auto;overscroll-behavior:contain}
-@media(max-width:899px){#x-R1,#x-R3{display:flex;flex-direction:column}#x-R1>.qs,#x-R3>.qs{display:contents}#x-R1>.pas,#x-R3>.pas{order:1}#x-R1 .body,#x-R3 .body,#x-R1 .row,#x-R3 .row{order:2}}
+@media(max-width:899px){.ex.hai{display:flex;flex-direction:column}.ex.hai>.qs{display:contents}.ex.hai>.pas{order:1}.ex.hai .body,.ex.hai .row{order:2}}
 @media(max-width:640px){#app .opts,.item>textarea,.mini,.res{margin-left:0}.item>textarea{width:100%}header.top .bar{padding:8px 12px}#nb{padding:6px 10px}#nb .btn{padding:8px 12px;font-size:14px}}
 /* cỡ chữ: đổi --fs là cả trang đổi theo (học sinh 20px, điện thoại 18px, slide dạy 25px trước khi co cho vừa màn hình) */
 :root{--fs:20px}
@@ -2488,18 +2488,19 @@ body.tch #app .opts:not(.col){display:flex;flex-direction:row;flex-wrap:wrap;gap
 body.tch #app .opts.col{display:grid;grid-template-columns:1fr 1fr;gap:2px 14px!important}
 body.tch .item,body.tch .item:first-of-type{padding:10px 0}
 body.tch #app .opts label{padding:4px 10px!important}
+input[type=text].good{border-color:var(--ok);background:#e9f4ed}input[type=text].bad{border-color:var(--bad);background:#fbece8}
 </style><script>/* Giao diện như Placement Test: trang đầu dạng bảng, thanh số câu ở dưới, bài đọc tách thành cột riêng. Chấm / lưu vẫn của khung trang. */
 (()=>{
 const TCH=/[?&]teach=/.test(location.search),root=document.documentElement;
 const short=s=>s.title.replace(/ · .*/,'');
 /* đoạn văn thành một cột riêng của bài */
-const exHTML0=exHTML;exHTML=function(e){const h=exHTML0(e);if(e.id!=='R1'&&e.id!=='R3')return h;
-  const d=document.createElement('div');d.innerHTML=h;const x=d.firstElementChild,p=x.querySelector('.passage'),w=document.createElement('div');w.className='pas';w.appendChild(p);
+const exHTML0=exHTML;exHTML=function(e){const h=exHTML0(e).replace('<section class="ex"',`<section class="ex${e.type==='write'?' luan':''}"`);if(e.type!=='cloze'&&!/class="passage"/.test(e.inst||''))return h;
+  const d=document.createElement('div');d.innerHTML=h;const x=d.firstElementChild,p=x.querySelector('.passage'),w=document.createElement('div');w.className='pas';x.classList.add('hai');if(e.type==='cloze')x.classList.add('dt');w.appendChild(p);
   const q=document.createElement('div');q.className='qs';q.append(...x.childNodes);x.append(w,q);return x.outerHTML};
 /* chế độ dạy: đoạn văn và câu hỏi là hai cột cuộn riêng (data-pane: kit/mirror.js gửi vị trí cuộn từng cột sang máy học viên) */
 if(TCH){const POS={};
   document.addEventListener('scroll',ev=>{const e=ev.target;if(e.dataset&&e.dataset.pane&&e.dataset.pk)POS[e.dataset.pk]=e.scrollTop},true);
-  addEventListener('tch-fit',()=>{const x=[...document.querySelectorAll('#x-R1,#x-R3')].find(e=>e.getClientRects().length);if(!x||innerWidth<900)return;
+  addEventListener('tch-fit',()=>{const x=[...document.querySelectorAll('.ex.hai')].find(e=>e.getClientRects().length);if(!x||innerWidth<900)return;
     const z=+$('#app').style.zoom||1,bar=document.querySelector('#tB'),H=((bar?bar.getBoundingClientRect().top:innerHeight)-x.getBoundingClientRect().top-scrollY)/z-22;
     [...x.children].forEach((e,i)=>{const pk=x.id+i;e.dataset.pane='1';e.dataset.pk=pk;e.tabIndex=-1;e.style.maxHeight=H+'px';e.scrollTop=POS[pk]||0})})}
 /* trang đầu */
