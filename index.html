@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi">
-<head><script id="vchk">(function(){var V='20261224143443';window.__BUILD=V;
+<head><script id="vchk">(function(){var V='20261224144147';window.__BUILD=V;
 if(location.protocol==='file:')return;
 var K='vchk:'+location.pathname,top=window.top===window,last=Date.now(),shown=false;
 function get(){var u=new URL('version.json',location.href);u.searchParams.set('t',Date.now());
@@ -57,7 +57,7 @@ setInterval(function(){if(document.visibilityState==='visible')check()},900000);
 <title>Đề thi ngày 24/12/2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
 <style>
 :root{
   --night:#0f1b24; --night2:#182a36; --slate:#1f5b57; --slate2:#17484a; --gilt:#c9962f; --gilt2:#f1d58a; --gilt-ink:#1c1405;
@@ -216,7 +216,7 @@ nav.tabs button.dn::after{content:' ✓';color:#8fd19e;font-weight:800}
 </style>
 </head>
 <body>
-<header class="top"><div class="bar"><div class="brand">ĐỀ THI NGÀY 24/12/2026</div><nav class="tabs" id="tabs"></nav><div id="acct"></div></div><div class="uprog" id="uprog" title="Tiến độ"><i></i></div></header>
+<header class="top"><div class="bar"><div class="brand">Đề thi ngày 24/12/2026</div><nav class="tabs" id="tabs"></nav><div id="acct"></div></div><div class="uprog" id="uprog" title="Tiến độ"><i></i></div></header>
 <main id="app"></main>
 <div id="reads"></div>
 <div class="modal" id="modal" hidden><div class="mbox"></div></div>
@@ -609,13 +609,13 @@ if(CFG.where==='reading'){
   const put=()=>document.body.appendChild(fab);document.body?put():addEventListener('DOMContentLoaded',put);
 }
 })();
-window.__VG={"key": "dt1:voc", "audio": "dt1-vocab-audio.js?v=20261224143443", "names": {"gr": "Grammar and Lexical Items", "rd": "Reading", "wr": "Writing"}, "test": false};
+window.__VG={"key": "dt1:voc", "audio": "dt1-vocab-audio.js?v=20261224144147", "names": {"gr": "Grammar and Lexical Items", "rd": "Reading", "wr": "Writing"}, "test": false};
 window.__VOCW=[];
 window.__VOCQ={};
 /* ======================================================================
    TỪ VỰNG BẮT BUỘC TRƯỚC MỖI PHẦN (Upstream companion)
    Cấu hình (build_unit.py chèn trước script chính):
-     window.__VG = {key:'u2:voc', audio:'unit2-vocab-audio.js?v=20261224143443', names:{leadin:'Lead-in',...}}
+     window.__VG = {key:'u2:voc', audio:'unit2-vocab-audio.js?v=20261224144147', names:{leadin:'Lead-in',...}}
      window.__VOCW = [{id,s,t,pos,vi,en,ex,tr,x,hl?}, ...]   (s = id phần)
    Mỗi phần chỉ mở khi mọi từ của phần đó được đánh dấu "Đã thuộc".
    Lưu: localStorage[key] = {k:{id:1}} (đồng bộ cùng tiến độ).
@@ -2390,21 +2390,119 @@ document.addEventListener('focusout',ev=>{if(open_()&&ev.target.closest&&ev.targ
 let last=null;new MutationObserver(()=>{const sp=document.getElementById('secprog');const k=sp?sp.dataset.s+'|'+!!document.querySelector('#app .pt-start,#app .pt-bar,#app .pt-res'):'';
   if(sp&&PT[sp.dataset.s]&&!document.querySelector('#app .pt-start,#app .pt-bar,#app .pt-res'))paint()}).observe(document.body,{childList:true,subtree:true});
 })();
-</script><style>
-#x-W3 .body>label{display:none}
-#x-R1 .passage,#x-R3 .passage{max-height:none}
-@media(min-width:1000px){
-#app:has(#x-R1){max-width:1240px}
-#x-R1 .body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 26px;align-items:start}
-#x-R1 .body>.passage{grid-column:1;grid-row:1/span 12;position:sticky;top:112px}
-#x-R1 .body>.item{grid-column:2}
-#x-R3{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:0 26px;align-items:start}
-#x-R3>*{grid-column:1/-1}
-#x-R3>.inst{grid-column:1;position:sticky;top:112px}
-#x-R3>.body{grid-column:2}
-body.tch #x-R1 .body>.passage,body.tch #x-R3>.inst{top:8px}
+</script><style>/* Giao diện như Placement Test (kit/game-src/pt/trang.html) cho trang đề có chế độ dạy */
+:root{--night:#1f3b36;--night2:#142824;--slate:#1f3b36;--slate2:#142824;--gilt:#d9532a;--gilt2:#ffc3ad;--gilt-ink:#fff;--paper:#f6f3ec;--paper2:#ece6d9;--card:#fff;--ink:#22201b;--muted:#6f695f;--ok:#3e8e5e;--bad:#c23a28;--line:#e4ddcf;
+ --h:'Bricolage Grotesque',system-ui,sans-serif;--ui:'Be Vietnam Pro',system-ui,sans-serif;--serif:var(--h);--pix:var(--ui);--ht:56px}
+body{line-height:1.6}
+:focus-visible{outline:3px solid #f5b335;outline-offset:2px}
+.btn{border-radius:12px;padding:11px 20px;background:#1f3b36}.btn.alt{background:#fff;color:#1f3b36;border:1.5px solid var(--line)}.btn.gilt{background:#d9532a;color:#fff}
+.mini{border-radius:10px;padding:5px 14px;margin:8px 0 0 38px}
+/* thanh trên */
+header.top{border:0}header.top .bar{max-width:none;padding:9px 18px;gap:6px 18px}
+.brand{font:700 18px var(--h);letter-spacing:0;color:#fff}
+nav.tabs button{border-radius:10px;color:#c3d3ce;padding:7px 12px}nav.tabs button.on{background:#fff;color:#1f3b36}
+.acct{border-radius:10px;border-color:transparent}.uprog{background:#142824}.uprog i{background:#ff7a4d}
+main{max-width:none;padding:0 0 90px}
+/* trang đầu */
+.gate{max-width:680px;margin:0 auto;padding:36px 18px 40px}.gate .gb{font:800 22px var(--h);color:#1f3b36}.gate .gb i{color:#ff7a4d;font-style:normal}
+.gate h1{font:800 clamp(30px,6vw,42px)/1.1 var(--h);margin:22px 0 6px;color:#1f3b36}.gate p{margin:6px 0}
+.gate .pn{background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 20px;margin:18px 0}
+.gate table{width:100%;border-collapse:collapse}.gate td,.gate th{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line)}.gate th{font-size:13.5px;color:var(--muted);font-weight:600}.gate tr:last-child td{border:0}.gate tbody tr{cursor:pointer}.gate tbody tr:hover td{background:#faf8f3}
+.gate td button{border:0;background:none;padding:0;font-weight:700;color:#1f3b36;text-align:left}.gate .mut{color:var(--muted)}
+/* đầu phần + từng bài */
+#app>.sechead,#app>.ex,#app>.row,#app>#wbEnd{max-width:836px;margin-left:auto;margin-right:auto;padding-left:18px;padding-right:18px}
+#app>.sechead{margin-top:0;margin-bottom:0;padding-top:22px}.sechead .ey{display:none}.sechead h2{font:800 30px/1.15 var(--h);color:#1f3b36}
+.ex{background:none;border:0;border-radius:0;padding-top:18px;padding-bottom:22px;margin-bottom:0}
+.ex+.ex{border-top:1px solid var(--line)}
+.exh .no{background:none;color:#1f3b36;padding:0;font:700 22px/1.25 var(--h)}.exh .no::before{content:'Part '}.exh .no::after{content:':'}
+.exh{gap:6px}.exh h3{font:700 22px/1.25 var(--h);color:#1f3b36}.inst{color:inherit;margin:4px 0 8px}
+.item,.item:first-of-type{padding:14px 0;border-top:1px solid var(--line);scroll-margin:calc(var(--ht) + 14px) 0 80px}
+.item .qt{font-weight:600}
+.item .n{min-width:28px;height:28px;border-radius:8px;background:#1f3b36;color:#fff;font-size:14px}
+#app .opts{display:flex;flex-direction:column;flex-wrap:nowrap;gap:4px!important;margin:4px 0 0 32px}
+#app .opts label{border:0;border-radius:10px;background:none;padding:7px 10px!important;gap:10px!important;align-items:flex-start!important;line-height:1.6}
+#app .opts label:hover{background:#ece6d9}
+#app .opts input[type=radio]{position:static;opacity:1;width:18px;height:18px;margin:4px 0 0;accent-color:#1f3b36;flex:none;pointer-events:auto}
+#app .opts label b,#app .opts label:has(input:checked) b,#app .opts label.ok b,#app .opts label.no b{display:inline;width:16px;height:auto;background:none!important;color:inherit;font-size:inherit}
+#app .opts label:has(input:checked){background:#dfeae6;box-shadow:inset 0 0 0 1.5px #1f3b36}
+#app .opts label:has(input:disabled):hover{background:none}
+#app .opts label.ok,#app .opts label.ok:hover{background:#e2f1e7!important;box-shadow:inset 0 0 0 1.5px #3e8e5e}
+#app .opts label.no,#app .opts label.no:hover{background:#fbe6e1!important;box-shadow:inset 0 0 0 1.5px #c23a28}
+input[type=text],textarea,select{border-color:#a99f8b;background:#fff}
+input.blank{padding:4px 9px}
+textarea{border-radius:12px;padding:12px 14px;line-height:1.7}
+.item>textarea{margin-left:38px;width:calc(100% - 38px)}
+.res{border:0;border-radius:12px;padding:10px 14px}.res.good{background:#e9f4ed}.res.bad{background:#fbece8}
+.fb{background:#fff}
+#app .psg{background:#fff;border-color:var(--line);border-radius:16px;font:16px/2.3 var(--ui)}
+.psg .gl b{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:8px;background:#1f3b36;color:#fff;font-size:14px;line-height:1;margin-right:5px}
+.psg input.blank{border-radius:8px;min-width:9ch}
+.passage{background:#fff;font-family:var(--ui);font-size:16px;line-height:1.75;max-height:none;border-radius:16px}
+#x-R1 .passage{line-height:2.1}
+.passage .gn{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:8px;background:#1f3b36;color:#fff;font-size:13px;line-height:1}
+.cz{border-color:#a99f8b;color:#1f3b36}
+#x-W3 .body>label{display:none}#x-W3 textarea{min-height:min(420px,52vh)!important}
+/* bài đọc: hai cột như Placement Test */
+@media(min-width:900px){
+#app:has(>#x-R1)>.sechead{display:none}
+#app>#x-R1,#app>#x-R3{max-width:none;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+#x-R1>*,#x-R3>*{grid-column:2;padding-left:26px;padding-right:26px}
+#x-R1>.exh,#x-R3>.exh{padding-top:22px}
+#x-R1>.row,#x-R3>.row{padding-bottom:22px}
+#x-R1>.pas,#x-R3>.pas{grid-column:1;grid-row:1/span 9;align-self:stretch;background:#fff;border-right:1px solid var(--line);padding:0}
+.pas>.passage{position:sticky;top:var(--ht);max-height:calc(100dvh - var(--ht) - 54px);overflow:auto;border:0;border-radius:0;margin:0;padding:22px 26px 30px}
 }
-</style><script>/* HỌC SINH: nối với buổi học của lớp (trang giáo viên mở bằng ?teach=<MÃ LỚP>, kit/teach.js). Chèn sau account.js.
+/* thanh dưới: số câu */
+#nb{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:8px 16px}
+#nb .nv{display:flex;gap:5px;flex:1;overflow-x:auto;padding:3px}
+#nb .nv button{flex:none;min-width:34px;height:34px;border:1.5px solid #cfc6b4;background:#fff;border-radius:9px;font-weight:600;font-size:14px;padding:0 6px}
+#nb .nv button.on{background:#dfeae6;border-color:#1f3b36}#nb .nv button.ok{background:#3e8e5e;border-color:#3e8e5e;color:#fff}#nb .nv button.no{background:#c23a28;border-color:#c23a28;color:#fff}
+#nb .btn{flex:none;padding:9px 16px}#nb[hidden]{display:none}
+#nextSec{display:none}
+body.nbon #kcBtn{bottom:66px!important}
+#nb .nv button[hidden]{display:none}
+/* chế độ dạy: đáp án xếp hai cột cho vừa slide */
+body.tch main{padding-bottom:0}body.tch #app>.ex{max-width:none;border-top:0}
+body.tch #app .opts:not(.col){display:grid;grid-template-columns:1fr 1fr}
+body.tch .pas>.passage{top:0;max-height:none}
+@media(max-width:899px){#x-R1,#x-R3{display:flex;flex-direction:column}#x-R1>.pas,#x-R3>.pas{order:0}#x-R1>.body,#x-R3>.body,#x-R1>.row,#x-R3>.row{order:1}}
+@media(max-width:640px){#app .opts,.item>textarea,.mini,.res{margin-left:0}.item>textarea{width:100%}header.top .bar{padding:8px 12px}#nb{padding:6px 10px}#nb .btn{padding:8px 12px;font-size:14px}}
+</style><script>/* Giao diện như Placement Test: trang đầu dạng bảng, thanh số câu ở dưới, bài đọc tách thành cột riêng. Chấm / lưu vẫn của khung trang. */
+(()=>{
+const TCH=/[?&]teach=/.test(location.search),root=document.documentElement;
+const short=s=>s.title.replace(/ · .*/,'');
+/* đoạn văn thành một cột riêng của bài */
+const exHTML0=exHTML;exHTML=function(e){const h=exHTML0(e);if(e.id!=='R1'&&e.id!=='R3')return h;
+  const d=document.createElement('div');d.innerHTML=h;const x=d.firstElementChild,p=x.querySelector('.passage'),w=document.createElement('div');w.className='pas';w.appendChild(p);
+  x.querySelector('.inst').after(w);return x.outerHTML};
+/* trang đầu */
+home=function(){const me=ME(),P=unitProg(),nx=SECS.find(s=>!secDone(secProg(s)));
+  $('#app').innerHTML=`<div class="gate"><div class="gb">góc học<i>.</i></div><h1>${esc(document.title)}</h1>${me?`<p class="mut">${esc(me.name)}</p>`:''}
+  <div class="pn"><table><thead><tr><th>Phần</th><th>Số câu</th><th>Đã làm</th><th>Đúng</th></tr></thead><tbody>${SECS.map((s,i)=>{const p=secProg(s),t=secStat(s);return `<tr data-s="${s.id}"><td><button type="button">${i+1}. ${esc(short(s))}</button></td><td>${p.n}</td><td>${p.a}/${p.n}</td><td>${t.tot?`${t.sc}/${t.tot}`:'–'}</td></tr>`}).join('')}</tbody></table></div>
+  ${nx?`<button class="btn gilt" id="goNext">${P.a?'Làm tiếp':'Bắt đầu làm bài'} →</button>`:'<p><b>Bạn đã làm xong cả đề.</b></p>'}</div>`;
+  $$('.gate tr[data-s]').forEach(t=>t.onclick=()=>go(t.dataset.s));if(nx)$('#goNext').onclick=()=>go(nx.id)};
+if(TCH)return;
+/* thanh số câu */
+const nb=document.createElement('div');nb.id='nb';nb.hidden=true;document.body.appendChild(nb);let cur=null;
+const cells=s=>s.ex.flatMap(e=>GRADED(e.type)?KEYS(e).map(k=>[e,k]):e.type==='write'?[[e,'✎']]:[]);
+function paint(){if(!cur)return;const c=cells(cur);[...nb.querySelectorAll('.nv button')].forEach((b,i)=>{const[e,k]=c[i],st=store.get(e.id)||{},d=st.done||{},g=k in d,
+  v=k==='✎'?Object.values(st.drafts||{}).some(x=>x.trim()):(st.draft||{})[k],has=Array.isArray(v)?v.some(x=>String(x).trim()):!!v;
+  b.className=g?(d[k]?'ok':'no'):has?'on':'';const x=document.getElementById('x-'+e.id);b.hidden=!!x&&!x.getClientRects().length})}
+setInterval(paint,1200);  // thầy/cô giao một bài thì chỉ còn số câu của bài đó
+function build(){const s=cur;nb.hidden=!s;document.body.classList.toggle('nbon',!!s);if(!s)return;const nx=SECS[SECS.indexOf(s)+1];
+  nb.innerHTML=`<div class="nv" aria-label="Câu hỏi">${cells(s).map(([e,k])=>`<button type="button" data-e="${e.id}" data-k="${k}" aria-label="${k==='✎'?'Bài luận':'Câu '+k}">${k}</button>`).join('')}</div><button type="button" class="btn gilt" id="nbN">${nx?`${esc(nx.title.length>14?'Phần sau':short(nx))} →`:'Về tổng quan'}</button>`;
+  nb.querySelector('#nbN').onclick=()=>go(nx?nx.id:'home');paint()}
+nb.addEventListener('click',ev=>{const b=ev.target.closest('.nv button');if(!b)return;const it=document.getElementById(b.dataset.k==='✎'?'x-'+b.dataset.e:`it-${b.dataset.e}-${b.dataset.k}`);if(!it)return;
+  let t=it;if(!it.getClientRects().length||it.closest('.psgmode'))t=document.getElementById(`i-${b.dataset.e}-${b.dataset.k}-0`)||it;
+  t.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});const f=t.matches('input')?t:it.querySelector('input:not(:disabled),textarea:not(:disabled)');if(f)f.focus({preventScroll:true})});
+const go0=go;go=function(id,p){if(id!=='wb')cur=null;go0(id,p);if(id==='wb')return;const sp=document.getElementById('secprog');cur=sp?SECS.find(s=>s.id===sp.dataset.s):null;build()};
+const sc0=scoreText;scoreText=function(e){sc0(e);paint()};
+document.addEventListener('input',()=>setTimeout(paint,0));
+const top=()=>{const h=document.querySelector('header.top');root.style.setProperty('--ht',(getComputedStyle(h).position==='sticky'?h.offsetHeight:0)+'px')};
+new ResizeObserver(top).observe(document.querySelector('header.top'));top();
+{const sp=document.getElementById('secprog'),h=location.hash.slice(1);go(sp?sp.dataset.s:SECS.some(s=>s.id===h)?h:'home',false)}
+})();
+</script><script>/* HỌC SINH: nối với buổi học của lớp (trang giáo viên mở bằng ?teach=<MÃ LỚP>, kit/teach.js). Chèn sau account.js.
    Đọc hw_board/c_<MÃ>: live = {on,u,at,go:{l,q,n,t,auto}} (thầy/cô mời tới khối thứ q của phần l, xem SPOT ở teach.js) · words = từ thầy/cô thêm cho lớp.
    Đang trong buổi học thì báo cho thầy/cô biết em còn ở trang này không: live_progress/<uid>.data = {s:'on'|'blur'|'off'|'end', since, at, n, sum, log, sid, u}
    (off = tab bị ẩn hoặc chuyển tab; blur = tab vẫn hiện nhưng đang bấm ở cửa sổ khác, ví dụ Zoom). Ngoài buổi học không ghi gì.
