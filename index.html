@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="vi">
-<head><script id="vchk">(function(){var V='20261224145327';window.__BUILD=V;
+<head><script id="vchk">(function(){var V='20261224151346';window.__BUILD=V;
 if(location.protocol==='file:')return;
 var K='vchk:'+location.pathname,top=window.top===window,last=Date.now(),shown=false;
 function get(){var u=new URL('version.json',location.href);u.searchParams.set('t',Date.now());
@@ -609,13 +609,13 @@ if(CFG.where==='reading'){
   const put=()=>document.body.appendChild(fab);document.body?put():addEventListener('DOMContentLoaded',put);
 }
 })();
-window.__VG={"key": "dt1:voc", "audio": "dt1-vocab-audio.js?v=20261224145327", "names": {"gr": "Grammar and Lexical Items", "rd": "Reading", "wr": "Writing"}, "test": false};
+window.__VG={"key": "dt1:voc", "audio": "dt1-vocab-audio.js?v=20261224151346", "names": {"gr": "Grammar and Lexical Items", "rd": "Reading", "wr": "Writing"}, "test": false};
 window.__VOCW=[];
 window.__VOCQ={};
 /* ======================================================================
    TỪ VỰNG BẮT BUỘC TRƯỚC MỖI PHẦN (Upstream companion)
    Cấu hình (build_unit.py chèn trước script chính):
-     window.__VG = {key:'u2:voc', audio:'unit2-vocab-audio.js?v=20261224145327', names:{leadin:'Lead-in',...}}
+     window.__VG = {key:'u2:voc', audio:'unit2-vocab-audio.js?v=20261224151346', names:{leadin:'Lead-in',...}}
      window.__VOCW = [{id,s,t,pos,vi,en,ex,tr,x,hl?}, ...]   (s = id phần)
    Mỗi phần chỉ mở khi mọi từ của phần đó được đánh dấu "Đã thuộc".
    Lưu: localStorage[key] = {k:{id:1}} (đồng bộ cùng tiến độ).
@@ -2446,11 +2446,9 @@ textarea{border-radius:12px;padding:12px 14px;line-height:1.7}
 @media(min-width:900px){
 #app:has(>#x-R1)>.sechead{display:none}
 #app>#x-R1,#app>#x-R3{max-width:none;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
-#x-R1>*,#x-R3>*{grid-column:2;padding-left:26px;padding-right:26px}
-#x-R1>.exh,#x-R3>.exh{padding-top:22px}
-#x-R1>.row,#x-R3>.row{padding-bottom:22px}
-#x-R1>.pas,#x-R3>.pas{grid-column:1;grid-row:1/span 9;align-self:stretch;background:#fff;border-right:1px solid var(--line);padding:0}
-.pas>.passage{position:sticky;top:var(--ht);max-height:calc(100dvh - var(--ht) - 54px);overflow:auto;border:0;border-radius:0;margin:0;padding:22px 26px 30px}
+#x-R1>.pas,#x-R3>.pas{align-self:stretch;background:#fff;border-right:1px solid var(--line);min-width:0}
+#x-R1>.qs,#x-R3>.qs{padding:22px 26px;min-width:0}
+.pas>.passage{position:sticky;top:var(--ht);max-height:calc(100dvh - var(--ht) - 54px);overflow:auto;overscroll-behavior:contain;border:0;border-radius:0;margin:0;padding:22px 26px 30px}
 }
 /* thanh dưới: số câu */
 #nb{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#fff;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:8px 16px}
@@ -2464,8 +2462,9 @@ body.nbon #kcBtn{bottom:66px!important}
 /* chế độ dạy: đáp án xếp hai cột cho vừa slide */
 body.tch main{padding-bottom:0}body.tch #app>.ex{max-width:none;border-top:0}
 body.tch #app .opts:not(.col){display:grid;grid-template-columns:1fr 1fr}
-body.tch .pas>.passage{top:0;max-height:none}
-@media(max-width:899px){#x-R1,#x-R3{display:flex;flex-direction:column}#x-R1>.pas,#x-R3>.pas{order:0}#x-R1>.body,#x-R3>.body,#x-R1>.row,#x-R3>.row{order:1}}
+body.tch .pas>.passage{position:static;max-height:none;overflow:visible}
+[data-pane]{overflow:auto;overscroll-behavior:contain}
+@media(max-width:899px){#x-R1,#x-R3{display:flex;flex-direction:column}#x-R1>.qs,#x-R3>.qs{display:contents}#x-R1>.pas,#x-R3>.pas{order:1}#x-R1 .body,#x-R3 .body,#x-R1 .row,#x-R3 .row{order:2}}
 @media(max-width:640px){#app .opts,.item>textarea,.mini,.res{margin-left:0}.item>textarea{width:100%}header.top .bar{padding:8px 12px}#nb{padding:6px 10px}#nb .btn{padding:8px 12px;font-size:14px}}
 /* cỡ chữ: đổi --fs là cả trang đổi theo (học sinh 20px, điện thoại 18px, slide dạy 25px trước khi co cho vừa màn hình) */
 :root{--fs:20px}
@@ -2496,7 +2495,13 @@ const short=s=>s.title.replace(/ · .*/,'');
 /* đoạn văn thành một cột riêng của bài */
 const exHTML0=exHTML;exHTML=function(e){const h=exHTML0(e);if(e.id!=='R1'&&e.id!=='R3')return h;
   const d=document.createElement('div');d.innerHTML=h;const x=d.firstElementChild,p=x.querySelector('.passage'),w=document.createElement('div');w.className='pas';w.appendChild(p);
-  x.querySelector('.inst').after(w);return x.outerHTML};
+  const q=document.createElement('div');q.className='qs';q.append(...x.childNodes);x.append(w,q);return x.outerHTML};
+/* chế độ dạy: đoạn văn và câu hỏi là hai cột cuộn riêng (data-pane: kit/mirror.js gửi vị trí cuộn từng cột sang máy học viên) */
+if(TCH){const POS={};
+  document.addEventListener('scroll',ev=>{const e=ev.target;if(e.dataset&&e.dataset.pane&&e.dataset.pk)POS[e.dataset.pk]=e.scrollTop},true);
+  addEventListener('tch-fit',()=>{const x=[...document.querySelectorAll('#x-R1,#x-R3')].find(e=>e.getClientRects().length);if(!x||innerWidth<900)return;
+    const z=+$('#app').style.zoom||1,bar=document.querySelector('#tB'),H=((bar?bar.getBoundingClientRect().top:innerHeight)-x.getBoundingClientRect().top-scrollY)/z-22;
+    [...x.children].forEach((e,i)=>{const pk=x.id+i;e.dataset.pane='1';e.dataset.pk=pk;e.tabIndex=-1;e.style.maxHeight=H+'px';e.scrollTop=POS[pk]||0})})}
 /* trang đầu */
 home=function(){const me=ME(),P=unitProg(),nx=SECS.find(s=>!secDone(secProg(s)));
   $('#app').innerHTML=`<div class="gate"><div class="gb">góc học<i>.</i></div><h1>${esc(document.title)}</h1>${me?`<p class="mut">${esc(me.name)}</p>`:''}
